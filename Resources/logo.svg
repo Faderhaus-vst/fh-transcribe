@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- PB Transcribe: a wave on the left becomes note bars (piano roll) on the right -->
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#111111"/>
+  <rect x="4.5" y="4.5" width="247" height="247" rx="55.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <g fill="none" stroke="#6ee7b7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 128 C 54 84, 66 84, 78 128 S 102 172, 114 128"/>
+    <line x1="146" y1="92" x2="200" y2="92"/>
+    <line x1="158" y1="128" x2="214" y2="128"/>
+    <line x1="146" y1="164" x2="184" y2="164"/>
+  </g>
+</svg>
