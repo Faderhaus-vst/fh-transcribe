@@ -2,6 +2,8 @@
 
 Polyphonic audio to MIDI: record or drop in a file, detect the notes (chords, piano, guitar, vocals, bass), edit them in the piano roll, snap them to key and host grid and drag the MIDI straight into your DAW. Zero latency.
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Z6C22C3YPM)
+
 ![FH Transcribe](docs/screenshot.png)
 
 Part of [Faderhaus](https://github.com/Faderhaus-vst), the free open-source plugin suite for Windows. The easiest way to install it is the Faderhaus app.
