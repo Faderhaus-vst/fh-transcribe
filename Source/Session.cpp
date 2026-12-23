@@ -118,7 +118,7 @@ namespace transcribe
             return false;
         }
 
-        const auto length = (int) jmin<int64> (reader->lengthInSamples, (int64) (maxSeconds * reader->sampleRate));
+        const auto length = (int) std::min<int64> (reader->lengthInSamples, (int64) (maxSeconds * reader->sampleRate));
         AudioBuffer<float> buffer ((int) jmax (1u, reader->numChannels), length);
         reader->read (&buffer, 0, length, 0, true, true);
 

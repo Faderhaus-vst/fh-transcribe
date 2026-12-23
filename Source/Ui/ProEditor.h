@@ -678,8 +678,7 @@ namespace transcribe
 
     //==============================================================================
     class ProEditor : public pro::Editor,
-                      public juce::FileDragAndDropTarget,
-                      private juce::ChangeListener
+                      public juce::FileDragAndDropTarget
     {
     public:
         explicit ProEditor (TranscribeProcessor& p)
@@ -742,7 +741,7 @@ namespace transcribe
             for (auto* d : { &key, &scale, &quantize })
                 d->setFontSize (13.5f);
 
-            proc.session.addChangeListener (this);
+            proc.session.addChangeListener (&sessionListener);
             setHintKey ("hint.prism");
             if (juce::SystemStats::getEnvironmentVariable ("PB_DEMO_VIEW", {}) == "edit")
                 showEdit (true);
@@ -751,7 +750,7 @@ namespace transcribe
             tick();
         }
 
-        ~ProEditor() override   { proc.session.removeChangeListener (this); }
+        ~ProEditor() override   { proc.session.removeChangeListener (&sessionListener); }
 
         bool isInterestedInFileDrag (const juce::StringArray& files) override
         {
@@ -830,7 +829,14 @@ namespace transcribe
         }
 
     private:
-        void changeListenerCallback (juce::ChangeBroadcaster*) override
+        struct SessionListener final : public juce::ChangeListener
+        {
+            explicit SessionListener (ProEditor& e) : editor (e) {}
+            void changeListenerCallback (juce::ChangeBroadcaster*) override   { editor.sessionChanged(); }
+            ProEditor& editor;
+        };
+
+        void sessionChanged()
         {
             updateKeys();
             clip.repaint();
@@ -929,5 +935,6 @@ namespace transcribe
         NoteRange range;
         std::unique_ptr<juce::FileChooser> chooser;
         juce::String lastKeys;
+        SessionListener sessionListener { *this };
     };
 }

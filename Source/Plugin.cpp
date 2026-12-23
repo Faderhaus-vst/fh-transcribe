@@ -300,8 +300,8 @@ namespace transcribe
     void TranscribeProcessor::finishRecording()
     {
         // the audio thread no longer writes (state idle); samples [0, written) are complete
-        const auto end = jmin<long long> (written.load (std::memory_order_acquire), (long long) allocatedChunks.load() * chunkSize);
-        const auto first = jlimit<long long> (0, end, recordTrim.load());
+        const auto end = std::min<long long> (written.load (std::memory_order_acquire), (long long) allocatedChunks.load() * chunkSize);
+        const auto first = std::max<long long> (0, std::min<long long> (end, recordTrim.load()));
         const auto total = (int) (end - first);
         if (total < (int) (0.2 * rate))
             return;   // too short to be meant
